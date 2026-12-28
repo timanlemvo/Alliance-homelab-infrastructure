@@ -4,14 +4,14 @@ Local LLM inference and image generation running on the Alliance Fleet's only GP
 
 ## Overview
 
-Tantive-III is a dedicated VM on Node-A (Millennium Falcon) with an NVIDIA RTX 4000 Ada (20GB VRAM) passed through via VFIO. The platform runs a full Docker Compose stack: **Ollama** for LLM inference, **OpenWebUI** for browser-based chat, **AnythingLLM** for RAG workflows, and **ComfyUI** for image generation.
+Tantive-III is a dedicated VM on Node-A (Millennium Falcon) with an NVIDIA RTX 4000 SFF Ada (20GB VRAM) passed through via VFIO. The platform runs a full Docker Compose stack: **Ollama** for LLM inference, **OpenWebUI** for browser-based chat, **AnythingLLM** for RAG workflows, and **ComfyUI** for image generation.
 
-| Component | Port | Purpose |
-|-----------|------|---------|
-| Ollama | 11434 | LLM inference engine |
-| OpenWebUI | 3000 | Chat interface (`llm.tima.dev`) |
-| AnythingLLM | 3001 | RAG document workflows |
-| ComfyUI | 8188 | Image generation (manual launch only) |
+| Component | Purpose |
+|-----------|---------|
+| Ollama | LLM inference engine |
+| OpenWebUI | Chat interface, internal only |
+| AnythingLLM | RAG document workflows |
+| ComfyUI | Image generation (manual launch only) |
 
 ## Key Constraints
 
@@ -28,14 +28,36 @@ Read in order:
 2. **[TRADEOFFS](TRADEOFFS.md)**  What was gained and sacrificed: cloud vs. local calculus, VFIO lockup incidents, VRAM budgeting, operational overhead, and when to reconsider.
 3. **[IMPLEMENTATION](IMPLEMENTATION.md)**  How it was built: VFIO setup, VM deployment, docker-compose.yml, model installation, ComfyUI stability rules, and testing.
 
-## Current Models
+## Models
 
-| Model | Quantization | VRAM (approx) | Use Case |
-|-------|-------------|---------------|----------|
-| llama3:8b | Q4_0 | ~4.7GB | General inference, BD-1 local backend |
-| deepseek-coder-v2:16b | — | Planned | Code generation tasks |
+Models are routed by task, and the roster changes often. As of December 2026:
+
+| Model | Use |
+|-------|-----|
+| qwen3:14b (64K context variant) | L3-37, the coordinating agent |
+| qwen3.5:9b (32K context variant) | AP-5, the alert agent |
+| qwen2.5-coder:14b | Scripts and configuration |
+| deepseek-r1:14b | Longer troubleshooting |
+| bge-m3 | Embeddings |
+
+## Thermal protection
+
+An alert workflow once sent one request per event, and the GPU reached 91C with nobody using it. Three independent layers now protect it:
+
+1. A watchdog that stops inference above a temperature limit
+2. A circuit breaker that allows one request at a time
+3. A hardware power cap that survives a reboot
+
+Each was tested by making it fire. The sender was fixed first, which is the part that solved the problem.
 
 ## Related Projects
 
 - **[Security Monitoring](../security-monitoring/)**: Wazuh SIEM with Wazuh-to-Discord alert pipeline
 - **[Identity & Access](../identity-access/)**: Authentik SSO zero-trust identity platform
+
+## Incident writeups
+
+- [Diagnosing a Silent Hard Lockup on a Proxmox VFIO Node Using Only External Telemetry](https://github.com/timanlemvo/technical-writeups/tree/main/proxmox-vfio-lockup-forensics)
+- [GPU Thermal Runaway From an Agent Request Flood](https://github.com/timanlemvo/technical-writeups/tree/main/ollama-gpu-thermal-runaway-agent-request-flood)
+- [Documented as Fixed, Still Broken: A Restart Policy That Came Back](https://github.com/timanlemvo/technical-writeups/tree/main/comfyui-restart-policy-fix-reverted)
+- [NVIDIA Driver Missing After a Kernel Update: DKMS Without Matching Headers](https://github.com/timanlemvo/technical-writeups/tree/main/nvidia-dkms-module-missing-after-kernel-update)

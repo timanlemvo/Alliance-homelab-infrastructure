@@ -1,37 +1,29 @@
-# TRADEOFFS: Security Monitoring (Wazuh SIEM)
+# TRADEOFFS: Authentik SSO
 
-## Why Wazuh
+## Why Authentik
 
-Wazuh won on three criteria that disqualified everything else at homelab scale.
+**Over Keycloak:** Keycloak is the enterprise standard, but its configuration overhead is high for one operator. Authentik's flow editor is easier to maintain at this scale. The cost is a smaller community and less enterprise tooling.
 
-**Over Splunk:** Cost. Splunk's free tier caps at 500MB/day with no alerting. The Alliance Fleet generates more than that during active attack periods. Splunk is the industry standard, but its per-GB pricing is designed for enterprises with security budgets, not single-operator homelabs.
+**Over Authelia:** Authelia offers fewer native OIDC integrations and no built-in user directory. This lab wanted a full identity provider that speaks both OIDC and SAML.
 
-**Over ELK Stack:** Operational overhead. ELK is more flexible for custom log parsing, but Wazuh ships with 3,000+ detection rules out of the box and native FIM. For a homelab where I'm not building a custom SIEM from scratch, Wazuh delivers more security value per hour invested.
+**Over a cloud provider:** Entra ID already serves the hybrid identity lab. Running the web SSO layer locally means logins keep working when the internet does not, and it gives hands-on practice with the provider side.
 
-**Over cloud SIEM (Sentinel, Datadog):** No cloud dependency. The entire detection and response pipeline runs on-prem. An internet outage shouldn't disable threat response, and homelab telemetry shouldn't leave the cluster.
+## What it costs
 
-**What tipped the scale:** Wazuh's Slack-compatible webhook integration slots directly into the n8n → Discord pipeline that already powers fleet operations. Detection to alert in under 3 seconds, landing in a channel I actually monitor.
+**One instance.** If Home One is down, single sign-on is down. The systems needed to repair it keep local logins for that reason.
 
-## What Was Sacrificed
+**DNS is part of the login path.** Every application has to resolve the provider's hostname, so a resolver problem looks like an identity problem.
 
-Wazuh doesn't have ML-driven correlation or behavioral baselining every detection rule is hand-written. No native cloud integrations for AWS/Azure/GCP audit logs. No one-click compliance reporting. And the community, while growing, is significantly smaller than Splunk's or Elastic's. Troubleshooting edge cases sometimes means reading source code.
+**Upgrades carry risk.** Each one gets a database dump and a VM backup first, then a login test per application, then a fresh test of the fallback accounts.
 
-## Operational Pain
+## What broke
 
-**Rootcheck false positives are the primary noise source.** LXC containers on Proxmox expose `/dev/.lxc/*` paths that Wazuh's rootcheck module flags as suspicious hidden files every scan, every container, every time. The AdGuard agent alone fired rule 510 fifty-five times on the same benign LXC runtime file. Debian 13 (Trixie) also triggers generic trojaned-binary signatures on legitimate system utilities like `/bin/chsh` and `/bin/passwd`. These require custom suppression rules in `local_rules.xml` to silence without losing real detections.
+**Redirect loops** from callback URLs that did not match. Grafana was the worst case, because it builds the address from a setting outside the auth section.
 
-**Node-C is a single point of failure.** The Wazuh Manager on LXC 110 (Gozanti Cruiser) has no clustering, no hot standby. If Node-C goes down, all security monitoring goes dark. Acceptable at homelab scale, but it means the security stack has the same HA gap as the services it's protecting.
+**Session timeouts** set too short at first, which caused constant sign-in prompts.
 
-**Alert threshold is a judgment call.** Level 5+ was chosen for the Discord integration to balance signal and noise. Level 3–4 events (informational but potentially relevant) are only visible in the Wazuh dashboard, which realistically gets checked less often than Discord.
+**Trailing slashes and email claims.** NetBox failed on an endpoint with a trailing slash. Beszel needed the email marked as verified.
 
-## The Installation Lesson
+## When I would reconsider
 
-The manual install path was a trap. Seven hours across two attempts component-by-component on Debian 13 produced a partially functional stack that broke on restart. The indexer worked, the manager sort-of worked, and the dashboard never got installed. Debian 13 (Trixie) wasn't officially supported, and the dependency tree had just enough mismatches to make the manual path unreliable.
-
-The pivot: destroy the broken container, create a fresh one, run the community automation script. Twenty minutes later, every component was up. The script pins package versions, handles certificate generation, configures inter-component auth, and tests health at each step.
-
-The manual attempts weren't wasted they taught me how the manager, indexer, and dashboard communicate via mutual TLS, where the config files live, and what breaks. But the goal was a working SIEM, not a PhD in Wazuh packaging. Know when to stop fighting and use the script.
-
-## When I'd Reconsider
-
-At 50+ agents, Wazuh's single-manager architecture starts to strain a distributed deployment with separate indexer nodes or a move to Elastic Security would be justified. If the fleet ever extends into cloud infrastructure, the lack of native CloudTrail/Azure Activity Log connectors becomes a real gap rather than a theoretical one. And if false positives ever exceed tolerance despite rule tuning, the alert noise reduction options are already scoped: raise the threshold to level 7 or filter to the six high-value rule IDs (SSH brute force, PAM failures, user creation, FIM changes).
+More than one person depending on it, or a need for high availability, would change the answer.

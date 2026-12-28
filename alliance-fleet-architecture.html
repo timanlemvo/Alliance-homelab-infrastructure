@@ -460,7 +460,7 @@
   /* ── VLAN ROW ── */
   .vlan-row {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(8, 1fr);
     gap: 10px;
     margin-bottom: 20px;
   }
@@ -678,32 +678,32 @@
     <div class="flow-arrow"></div>
     <div class="flow-node">
       <div class="fn-label">Cloudflare</div>
-      <div class="fn-detail">DNS + Proxy<br>Wildcard SSL<br>*.tima.dev</div>
+      <div class="fn-detail">DNS + Proxy<br>Wildcard SSL<br>tima.dev</div>
     </div>
     <div class="flow-arrow"></div>
     <div class="flow-node">
       <div class="fn-label">Tailscale</div>
-      <div class="fn-detail">Zero-Trust Overlay<br>Remote Access<br>100.x.x.x</div>
+      <div class="fn-detail">Mesh Overlay<br>Remote Access</div>
     </div>
     <div class="flow-arrow"></div>
     <div class="flow-node">
       <div class="fn-label">UniFi UDM</div>
-      <div class="fn-detail">Firewall / Router<br>VLAN Gateway<br>192.168.1.1</div>
+      <div class="fn-detail">Firewall / Router<br>VLAN Gateway</div>
     </div>
     <div class="flow-arrow"></div>
     <div class="flow-node">
       <div class="fn-label">Nginx PM</div>
-      <div class="fn-detail">Reverse Proxy<br>SSL Termination<br>Forward Auth</div>
+      <div class="fn-detail">Reverse Proxy<br>TLS Termination</div>
     </div>
     <div class="flow-arrow"></div>
     <div class="flow-node" style="border-color:rgba(122,58,238,0.6);">
       <div class="fn-label" style="color:#c07aff;">Authentik SSO</div>
-      <div class="fn-detail">OIDC / SAML<br>MFA Enforcement<br>192.168.20.10</div>
+      <div class="fn-detail">OIDC / SAML<br>MFA on admin accounts</div>
     </div>
     <div class="flow-arrow"></div>
     <div class="flow-note">
-      Services: 7 apps protected<br>
-      AdGuard Home: 192.168.1.4<br>
+      11 apps behind SSO<br>
+      AdGuard Home: internal DNS<br>
       US-8-150W Switch (PoE)
     </div>
   </div>
@@ -715,23 +715,24 @@
     <!-- NODE A -->
     <div class="node-card node-a">
       <div class="node-title">Node-A · Millennium Falcon</div>
-      <div class="node-subtitle">FCM2250 · AI / ML · DFIR</div>
-      <div class="node-ip">192.168.1.10</div>
+      <div class="node-subtitle">FCM2250 · AI / ML · Agents · DFIR</div>
       <div class="node-hw">
         CPU: Intel Core Ultra 9 285 · 64GB DDR5<br>
         GPU: RTX 4000 SFF Ada 20GB (VFIO)<br>
-        Role: AI inference · DFIR lab
+        Role: AI inference · agents · DFIR lab
       </div>
       <div class="chip-grid">
         <span class="chip ai">Tantive-III VM201</span>
-        <span class="chip ai">Ollama :11434</span>
+        <span class="chip ai">Ollama</span>
         <span class="chip ai">OpenWebUI</span>
         <span class="chip ai">AnythingLLM</span>
         <span class="chip ai">ComfyUI</span>
         <span class="chip obs">Beszel hub</span>
         <span class="chip media">Canto-Bight VM400</span>
         <span class="chip media">MaxRebo VM206 · AzuraCast</span>
-        <span class="chip security">DFIR VMs 900-904</span>
+        <span class="chip ai">L3-37 VM207</span>
+        <span class="chip ai">holonet MCP gateway VM208</span>
+        <span class="chip security">DFIR VMs 902, 903</span>
         <span class="chip network">VFIO passthrough</span>
       </div>
     </div>
@@ -740,9 +741,8 @@
     <div class="node-card node-b">
       <div class="node-title">Node-B · CR90 Corvette</div>
       <div class="node-subtitle">QCM1255 · Identity / Data / Secrets</div>
-      <div class="node-ip">192.168.1.11</div>
       <div class="node-hw">
-        CPU: AMD Ryzen 7 PRO 8700GE · 64GB DDR5<br>
+        CPU: AMD Ryzen 7 PRO 8700GE · 64GB DDR5 ECC<br>
         Storage: 2x 1TB NVMe · USB backup disks<br>
         Role: Identity · observability · backups
       </div>
@@ -754,7 +754,10 @@
         <span class="chip automation">Phoenix-Nest VM202</span>
         <span class="chip automation">n8n · Homepage</span>
         <span class="chip identity">Vaultwarden</span>
-        <span class="chip bots">Stinger Mantis VM203</span>
+        <span class="chip automation">Komodo Core LXC120</span>
+        <span class="chip automation">Semaphore LXC121</span>
+        <span class="chip security">Fleet DM LXC122</span>
+        <span class="chip media">Kavita LXC119</span>
         <span class="chip obs">InfluxDB LXC111</span>
         <span class="chip obs">Grafana LXC112</span>
         <span class="chip obs">Uptime Kuma LXC113</span>
@@ -768,7 +771,6 @@
     <div class="node-card node-c">
       <div class="node-title">Node-C · Gozanti Cruiser</div>
       <div class="node-subtitle">OptiPlex 7050 · Edge / Security</div>
-      <div class="node-ip">192.168.1.12</div>
       <div class="node-hw">
         CPU: Intel i7-7700T · 32GB DDR4<br>
         NICs: bonded active-backup (I219 + RTL8125)<br>
@@ -779,7 +781,8 @@
         <span class="chip network">NPM LXC101</span>
         <span class="chip security">Wazuh LXC110</span>
         <span class="chip automation">Vikunja LXC115</span>
-        <span class="chip security">Fulcrum VM204</span>
+        <span class="chip bots">Fulcrum VM204 · AP-5 · K-2SO</span>
+        <span class="chip network">cloudflared LXC118 (DMZ)</span>
         <span class="chip network">Tailscale Router</span>
       </div>
     </div>
@@ -788,17 +791,16 @@
     <div class="node-card node-d">
       <div class="node-title">Node-D · GR-75 Transport</div>
       <div class="node-subtitle">OptiPlex 7040 Micro · Utility</div>
-      <div class="node-ip">192.168.1.13</div>
       <div class="node-hw">
         CPU: Intel i5-6500T · 24GB DDR4<br>
         Storage: 1TB NVMe · 2TB SATA<br>
-        Role: AD · agents · docs · overflow
+        Role: AD · docs · home automation
       </div>
       <div class="chip-grid">
         <span class="chip identity">ALLIANCE-DC01 VM300</span>
         <span class="chip identity">AD DS</span>
         <span class="chip ai">Coruscant VM205</span>
-        <span class="chip ai">Jocasta (Hermes)</span>
+        <span class="chip storage">Outline</span>
         <span class="chip storage">Yavin-IV VM500</span>
         <span class="chip storage">BookStack · Gitea · NetBox</span>
         <span class="chip automation">Home Assistant VM116</span>
@@ -814,283 +816,259 @@
       <tr>
         <th>ID</th>
         <th>Name</th>
-        <th>IP Address</th>
         <th>VLAN</th>
         <th>Node</th>
         <th>Role / Services</th>
-        <th>Resources</th>
         <th>Status</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td class="vm-id">VM 200</td>
-        <td class="vm-name">Home One</td>
-        <td class="vm-ip">192.168.20.10</td>
-        <td>VLAN 20</td>
-        <td>Node-B</td>
-        <td class="vm-role">Authentik SSO · Portainer · Garage · Samba</td>
-        <td class="vm-res">8 vCPU · 8GB · 32GB</td>
-        <td><span class="badge online">Online</span></td>
-      </tr>
-      <tr>
-        <td class="vm-id">VM 202</td>
-        <td class="vm-name">Phoenix-Nest</td>
-        <td class="vm-ip">192.168.20.70</td>
-        <td>VLAN 20</td>
-        <td>Node-B</td>
-        <td class="vm-role">n8n · Vaultwarden · Homepage · Umami · cloudflared</td>
-        <td class="vm-res">2 vCPU · 2GB · 8GB</td>
-        <td><span class="badge online">Online</span></td>
-      </tr>
-      <tr>
-        <td class="vm-id">VM 203</td>
-        <td class="vm-name">Stinger Mantis</td>
-        <td class="vm-ip">192.168.20.80</td>
-        <td>VLAN 20</td>
-        <td>Node-B</td>
-        <td class="vm-role">K-2SO Discord bot (Node.js, PM2)</td>
-        <td class="vm-res">2 vCPU · 2GB · 8GB</td>
-        <td><span class="badge online">Online</span></td>
-      </tr>
-      <tr>
-        <td class="vm-id">LXC 111</td>
-        <td class="vm-name">InfluxDB</td>
-        <td class="vm-ip">192.168.20.41</td>
-        <td>VLAN 20</td>
-        <td>Node-B</td>
-        <td class="vm-role">InfluxDB 2.x (Telegraf pipeline)</td>
-        <td class="vm-res">2 vCPU · 4GB · 31GB</td>
-        <td><span class="badge online">Online</span></td>
-      </tr>
-      <tr>
-        <td class="vm-id">LXC 112</td>
-        <td class="vm-name">Alpine-Grafana</td>
-        <td class="vm-ip">192.168.20.40</td>
-        <td>VLAN 20</td>
-        <td>Node-B</td>
-        <td class="vm-role">Grafana (grafana.tima.dev)</td>
-        <td class="vm-res">1 vCPU · 1GB · 16GB</td>
-        <td><span class="badge online">Online</span></td>
-      </tr>
-      <tr>
-        <td class="vm-id">LXC 113</td>
-        <td class="vm-name">Uptime Kuma</td>
-        <td class="vm-ip">192.168.20.61</td>
-        <td>VLAN 20</td>
-        <td>Node-B</td>
-        <td class="vm-role">Uptime Kuma (uptime.tima.dev)</td>
-        <td class="vm-res">1 vCPU · 1GB · 4GB</td>
-        <td><span class="badge online">Online</span></td>
-      </tr>
-      <tr>
-        <td class="vm-id">LXC 114</td>
-        <td class="vm-name">RustDesk</td>
-        <td class="vm-ip">192.168.20.81</td>
-        <td>VLAN 20</td>
-        <td>Node-B</td>
-        <td class="vm-role">RustDesk relay</td>
-        <td class="vm-res">1 vCPU · 512MB · 11GB</td>
-        <td><span class="badge online">Online</span></td>
-      </tr>
-      <tr>
-        <td class="vm-id">LXC 117</td>
-        <td class="vm-name">Infisical</td>
-        <td class="vm-ip">192.168.20.117</td>
-        <td>VLAN 20</td>
-        <td>Node-B</td>
-        <td class="vm-role">Infisical secrets (secrets.tima.dev)</td>
-        <td class="vm-res">2 vCPU · 2GB · 10GB</td>
-        <td><span class="badge online">Online</span></td>
-      </tr>
-      <tr>
         <td class="vm-id">VM 201</td>
         <td class="vm-name">Tantive-III</td>
-        <td class="vm-ip">192.168.20.20</td>
         <td>VLAN 20</td>
         <td>Node-A</td>
         <td class="vm-role">Ollama · OpenWebUI · AnythingLLM · ComfyUI · Beszel hub · RTX 4000 SFF Ada VFIO</td>
-        <td class="vm-res">2 vCPU · 16GB · 256GB</td>
-        <td><span class="badge online">Online</span></td>
-      </tr>
-      <tr>
-        <td class="vm-id">VM 400</td>
-        <td class="vm-name">Canto-Bight</td>
-        <td class="vm-ip">192.168.20.86</td>
-        <td>VLAN 20</td>
-        <td>Node-A</td>
-        <td class="vm-role">Windows 11 · Sunshine/Moonlight · ES-DE · domain-joined workstation</td>
-        <td class="vm-res">8 vCPU · 16GB · 150GB</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">VM 206</td>
         <td class="vm-name">MaxRebo</td>
-        <td class="vm-ip">192.168.20.50</td>
         <td>VLAN 20</td>
         <td>Node-A</td>
-        <td class="vm-role">AzuraCast radio (radio.tima.dev)</td>
-        <td class="vm-res">2 vCPU · 4GB · 40GB</td>
+        <td class="vm-role">AzuraCast radio</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
-        <td class="vm-id">VM 900</td>
-        <td class="vm-name">Devastator</td>
-        <td class="vm-ip">192.168.20.165</td>
-        <td>VLAN 20</td>
+        <td class="vm-id">VM 207</td>
+        <td class="vm-name">L3-37</td>
+        <td>VLAN 50</td>
         <td>Node-A</td>
-        <td class="vm-role">Kali 2026.2 (DFIR)</td>
-        <td class="vm-res">8GB · 80GB</td>
-        <td><span class="badge pending">On demand</span></td>
+        <td class="vm-role">Hermes agent: coordinator, read-only by default</td>
+        <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
-        <td class="vm-id">VM 901</td>
-        <td class="vm-name">Profundity</td>
-        <td class="vm-ip">192.168.20.157</td>
+        <td class="vm-id">VM 208</td>
+        <td class="vm-name">holonet</td>
         <td>VLAN 20</td>
         <td>Node-A</td>
-        <td class="vm-role">Ubuntu 22.04 + SIFT (DFIR, Autopsy)</td>
-        <td class="vm-res">16GB · 100GB</td>
-        <td><span class="badge pending">On demand</span></td>
+        <td class="vm-role">MCPJungle MCP gateway · Wazuh backend (read-only)</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">VM 400</td>
+        <td class="vm-name">Canto-Bight</td>
+        <td>VLAN 20</td>
+        <td>Node-A</td>
+        <td class="vm-role">Windows 11 · domain-joined · Sunshine/Moonlight · ES-DE</td>
+        <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">VM 902</td>
         <td class="vm-name">Raddus</td>
-        <td class="vm-ip">192.168.20.238</td>
-        <td>VLAN 20</td>
+        <td>VLAN 80</td>
         <td>Node-A</td>
-        <td class="vm-role">Tsurugi 26.03 (DFIR)</td>
-        <td class="vm-res">8GB · 160GB</td>
+        <td class="vm-role">Tsurugi Linux (DFIR)</td>
         <td><span class="badge pending">On demand</span></td>
       </tr>
       <tr>
-        <td class="vm-id">VM 904</td>
+        <td class="vm-id">VM 903</td>
         <td class="vm-name">Scimitar</td>
-        <td class="vm-ip">n/a</td>
-        <td>VLAN 20</td>
+        <td>VLAN 80</td>
         <td>Node-A</td>
         <td class="vm-role">ArchStrike (DFIR)</td>
-        <td class="vm-res">16GB · 80GB</td>
         <td><span class="badge pending">On demand</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 111</td>
+        <td class="vm-name">InfluxDB</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">InfluxDB 2.x (Telegraf pipeline)</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 112</td>
+        <td class="vm-name">Alpine-Grafana</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">Grafana dashboards and alerting</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 113</td>
+        <td class="vm-name">Uptime Kuma</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">Service reachability checks</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 114</td>
+        <td class="vm-name">RustDesk</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">Remote desktop relay</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 117</td>
+        <td class="vm-name">Infisical</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">Secrets management, machine identities</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 119</td>
+        <td class="vm-name">Jedi Archives</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">Kavita ebook library</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 120</td>
+        <td class="vm-name">Kamino</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">Komodo Core: Docker control plane</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 121</td>
+        <td class="vm-name">Order-66</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">Semaphore automation runner</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 122</td>
+        <td class="vm-name">Mon-Mothma</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">Fleet DM endpoint management</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">VM 200</td>
+        <td class="vm-name">Home One</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">Authentik · Portainer · PostgreSQL · Samba</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">VM 202</td>
+        <td class="vm-name">Phoenix-Nest</td>
+        <td>VLAN 20</td>
+        <td>Node-B</td>
+        <td class="vm-role">n8n · Vaultwarden · Homepage · Umami</td>
+        <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">LXC 100</td>
         <td class="vm-name">AdGuard</td>
-        <td class="vm-ip">192.168.1.4</td>
         <td>VLAN 1</td>
         <td>Node-C</td>
-        <td class="vm-role">AdGuard Home DNS (DoH upstream, ~2.5M rules)</td>
-        <td class="vm-res">2 vCPU · 2GB · 8GB</td>
+        <td class="vm-role">AdGuard Home, primary DNS (DoH upstreams)</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">LXC 101</td>
         <td class="vm-name">NPM</td>
-        <td class="vm-ip">192.168.1.101</td>
         <td>VLAN 1</td>
         <td>Node-C</td>
-        <td class="vm-role">Nginx Proxy Manager (*.tima.dev, 22 proxy hosts)</td>
-        <td class="vm-res">2 vCPU · 2GB · 8GB</td>
+        <td class="vm-role">Nginx Proxy Manager, TLS termination</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">LXC 110</td>
         <td class="vm-name">Wazuh</td>
-        <td class="vm-ip">192.168.20.30</td>
         <td>VLAN 20</td>
         <td>Node-C</td>
-        <td class="vm-role">Wazuh SIEM manager (41 custom rules)</td>
-        <td class="vm-res">4 vCPU · 16GB · 122GB</td>
+        <td class="vm-role">Wazuh SIEM: manager, indexer, dashboard</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">LXC 115</td>
         <td class="vm-name">Vikunja</td>
-        <td class="vm-ip">192.168.20.115</td>
         <td>VLAN 20</td>
         <td>Node-C</td>
-        <td class="vm-role">Vikunja task management</td>
-        <td class="vm-res">1 vCPU · 1GB · 4GB</td>
+        <td class="vm-role">Task management</td>
+        <td><span class="badge online">Online</span></td>
+      </tr>
+      <tr>
+        <td class="vm-id">LXC 118</td>
+        <td class="vm-name">Watchtower</td>
+        <td>VLAN 40</td>
+        <td>Node-C</td>
+        <td class="vm-role">cloudflared: only host in the DMZ</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">VM 204</td>
         <td class="vm-name">Fulcrum</td>
-        <td class="vm-ip">192.168.50.10</td>
         <td>VLAN 50</td>
         <td>Node-C</td>
-        <td class="vm-role">Bot-Net node, console only (no sshd by design)</td>
-        <td class="vm-res">2 vCPU · 2GB · 20GB</td>
+        <td class="vm-role">AP-5 (ZeroClaw) alert agent · K-2SO observer</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">VM 116</td>
         <td class="vm-name">Home Assistant</td>
-        <td class="vm-ip">192.168.30.10</td>
         <td>VLAN 30</td>
         <td>Node-D</td>
-        <td class="vm-role">HAOS · InfluxDB integration · IoT controller</td>
-        <td class="vm-res">4 vCPU · 2GB</td>
+        <td class="vm-role">HAOS · IoT controller</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">VM 205</td>
         <td class="vm-name">Coruscant</td>
-        <td class="vm-ip">192.168.20.82</td>
         <td>VLAN 20</td>
         <td>Node-D</td>
-        <td class="vm-role">Jocasta (Hermes) agent · Outline · NetAlertX</td>
-        <td class="vm-res">4 vCPU · 8GB · 77GB</td>
+        <td class="vm-role">Outline · NetAlertX · Jocasta (being retired)</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">VM 300</td>
         <td class="vm-name">ALLIANCE-DC01</td>
-        <td class="vm-ip">n/a</td>
-        <td>VLAN 20</td>
+        <td>VLAN 1</td>
         <td>Node-D</td>
-        <td class="vm-role">Windows Server AD DS (console only)</td>
-        <td class="vm-res">4 vCPU · 8GB · 60GB</td>
+        <td class="vm-role">Windows Server 2022 · AD DS · Entra Connect</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">VM 500</td>
         <td class="vm-name">Yavin-IV</td>
-        <td class="vm-ip">192.168.20.60</td>
         <td>VLAN 20</td>
         <td>Node-D</td>
         <td class="vm-role">BookStack · NetBox · Gitea</td>
-        <td class="vm-res">4 vCPU · 4GB · 80GB</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">Pi 4B</td>
         <td class="vm-name">Phantom</td>
-        <td class="vm-ip">192.168.60.11</td>
         <td>VLAN 60</td>
         <td>Ghost Sq</td>
         <td class="vm-role">K3s server (cluster-init)</td>
-        <td class="vm-res">4 vCPU · 2GB · 128GB</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">Pi 4B</td>
         <td class="vm-name">Gauntlet</td>
-        <td class="vm-ip">192.168.60.12</td>
         <td>VLAN 60</td>
         <td>Ghost Sq</td>
         <td class="vm-role">K3s server</td>
-        <td class="vm-res">4 vCPU · 2GB · 128GB</td>
         <td><span class="badge online">Online</span></td>
       </tr>
       <tr>
         <td class="vm-id">Pi 4B</td>
         <td class="vm-name">Nightbrother</td>
-        <td class="vm-ip">192.168.60.13</td>
         <td>VLAN 60</td>
         <td>Ghost Sq</td>
-        <td class="vm-role">K3s server</td>
-        <td class="vm-res">4 vCPU · 2GB · 128GB</td>
+        <td class="vm-role">K3s server · secondary AdGuard</td>
         <td><span class="badge online">Online</span></td>
       </tr>
     </tbody>
@@ -1107,27 +1085,27 @@
       <div class="svc-row cols-2">
         <div class="svc-box identity">
           <div class="svc-name">Authentik SSO</div>
-          <div class="svc-detail">Home One · :9000<br>OIDC / SAML<br>7 applications · MFA enforced · expanding</div>
+          <div class="svc-detail">Home One<br>10 OIDC apps · 1 SAML app<br>TOTP on administrator accounts</div>
         </div>
         <div class="svc-box identity">
           <div class="svc-name">Nginx Proxy Manager</div>
-          <div class="svc-detail">Reverse proxy layer<br>SSL termination<br>Forward auth integration</div>
+          <div class="svc-detail">Reverse proxy layer<br>SSL termination<br>Force SSL on every host</div>
         </div>
       </div>
       <div class="svc-row cols-2">
         <div class="svc-box identity">
           <div class="svc-name">Cloudflare DNS</div>
-          <div class="svc-detail">*.tima.dev wildcard SSL<br>Proxy + DDoS protection<br>Tunnel to NPM (cloudflared)</div>
+          <div class="svc-detail">Wildcard TLS via DNS challenge<br>One public hostname<br>Tunnel to NPM (cloudflared)</div>
         </div>
         <div class="svc-box identity">
           <div class="svc-name">Tailscale</div>
-          <div class="svc-detail">Zero-trust mesh overlay<br>Remote admin access<br>100.x.x.x namespace</div>
+          <div class="svc-detail">Zero-trust mesh overlay<br>Remote admin access<br>Two subnet routers</div>
         </div>
       </div>
       <div class="svc-row cols-2">
         <div class="svc-box identity">
           <div class="svc-name">Portainer CE</div>
-          <div class="svc-detail">Home One · portainer-madine<br>portainer.tima.dev<br>Docker container mgmt</div>
+          <div class="svc-detail">Home One<br>Existing stacks<br>Komodo owns new ones</div>
         </div>
         <div class="svc-box identity">
           <div class="svc-name">Vaultwarden</div>
@@ -1137,11 +1115,11 @@
       <div class="svc-row cols-2">
         <div class="svc-box identity">
           <div class="svc-name">ALLIANCE-DC01</div>
-          <div class="svc-detail">VM 300 · VLAN 20<br>Windows Server 2022 · Node-D<br>AD DS · DNS · alliance.lab<br>Entra Connect · PHS → Azure</div>
+          <div class="svc-detail">VM 300 · VLAN 1<br>Windows Server 2022 · Node-D<br>AD DS · DNS · alliance.lab<br>Entra Connect · PHS → Azure</div>
         </div>
         <div class="svc-box compute">
           <div class="svc-name">Canto-Bight</div>
-          <div class="svc-detail">VM 400 · 192.168.20.86<br>Windows 11 Pro · Node-A<br>Domain-joined · alliance.lab<br>GPO test workstation · RDP</div>
+          <div class="svc-detail">VM 400<br>Windows 11 Pro · Node-A<br>Domain-joined · alliance.lab<br>GPO test workstation</div>
         </div>
       </div>
     </div>
@@ -1152,17 +1130,17 @@
       <div class="svc-row cols-2">
         <div class="svc-box obs">
           <div class="svc-name">InfluxDB</div>
-          <div class="svc-detail">192.168.20.41 · :8086<br>Time-series store<br>GPU + node telemetry</div>
+          <div class="svc-detail">Node-B<br>Time-series store<br>GPU + node telemetry</div>
         </div>
         <div class="svc-box obs">
           <div class="svc-name">Grafana</div>
-          <div class="svc-detail">192.168.20.40<br>Dashboards + Alerting<br>Discord contact point</div>
+          <div class="svc-detail">Node-B<br>Dashboards + Alerting<br>Discord contact point</div>
         </div>
       </div>
       <div class="svc-row cols-2">
         <div class="svc-box obs">
           <div class="svc-name">Uptime Kuma</div>
-          <div class="svc-detail">192.168.20.61<br>Service health monitoring<br>Status page</div>
+          <div class="svc-detail">Node-B<br>Service health monitoring<br>Status page</div>
         </div>
         <div class="svc-box obs">
           <div class="svc-name">Telegraf Agents</div>
@@ -1172,7 +1150,7 @@
       <div class="svc-row cols-1" style="grid-template-columns:1fr;">
         <div class="svc-box obs">
           <div class="svc-name">n8n Alert Routing: Command Bridge</div>
-          <div class="svc-detail">Phoenix-Nest · Wazuh routing to Discord · Codex sync watchdog · nightly summary<br>Jocasta enrichment tail paused until throttled · ZFS scrub workflow slated for removal</div>
+          <div class="svc-detail">Phoenix-Nest · Wazuh routing to Discord · Codex sync watchdog · nightly summary<br>Severity threshold keeps the GPU out of the noise</div>
         </div>
       </div>
     </div>
@@ -1187,21 +1165,21 @@
       <div class="svc-row cols-2">
         <div class="svc-box ai">
           <div class="svc-name">Ollama</div>
-          <div class="svc-detail">:11434 · RTX 4000 Ada<br>18 models · 6-model task roster<br>Jocasta inference backend</div>
+          <div class="svc-detail">RTX 4000 SFF Ada<br>Task-routed model roster<br>Backend for L3-37 and AP-5</div>
         </div>
         <div class="svc-box ai">
           <div class="svc-name">OpenWebUI</div>
-          <div class="svc-detail">llm.tima.dev · :3000<br>Chat UI · Model mgmt<br>Local auth (SSO pending)</div>
+          <div class="svc-detail">Tantive-III<br>Chat UI<br>Model management</div>
         </div>
       </div>
       <div class="svc-row cols-2">
         <div class="svc-box ai">
           <div class="svc-name">AnythingLLM</div>
-          <div class="svc-detail">:3001 · MS Learning WS<br>2,385 vectors embedded<br>Contoso case studies (AZ-104/500)</div>
+          <div class="svc-detail">Tantive-III<br>2,385 vectors embedded<br>Contoso case studies (AZ-104/500)</div>
         </div>
         <div class="svc-box ai">
           <div class="svc-name">ComfyUI</div>
-          <div class="svc-detail">:8188 · restart:no enforced<br>Image generation<br>VRAM crash-loop guard</div>
+          <div class="svc-detail">Manual start only<br>Image generation<br>VRAM crash-loop guard</div>
         </div>
       </div>
       <div class="svc-row cols-1" style="grid-template-columns:1fr;">
@@ -1218,11 +1196,11 @@
       <div class="svc-row cols-2">
         <div class="svc-box security">
           <div class="svc-name">Wazuh Manager</div>
-          <div class="svc-detail">LXC 110 · 192.168.20.30<br>15 agents · v4.14.2<br>41 custom rules (v2.0)</div>
+          <div class="svc-detail">LXC 110 · Node-C<br>20+ agents<br>Custom ruleset, tuned for noise</div>
         </div>
         <div class="svc-box security">
           <div class="svc-name">K-2SO Observer</div>
-          <div class="svc-detail">Stinger Mantis VM203<br>Read-only infrastructure observer<br>claude-haiku-4-5 via Anthropic API</div>
+          <div class="svc-detail">Fulcrum VM204<br>Read-only infrastructure observer<br>discord.js bot</div>
         </div>
       </div>
       <div class="svc-row cols-2">
@@ -1231,14 +1209,14 @@
           <div class="svc-detail">SSH + auth · Windows/AD<br>Privilege escalation · FIM<br>Self-monitoring + noise suppression</div>
         </div>
         <div class="svc-box security">
-          <div class="svc-name">K-2SO Read-Only Tokens</div>
-          <div class="svc-detail">InfluxDB: k2so-reader<br>Proxmox: k2so@pam (Audit)<br>Wazuh: role_id 2 readonly</div>
+          <div class="svc-name">Agent Access Model</div>
+          <div class="svc-detail">One read-only account per source<br>No shared tokens between agents<br>Secrets injected from Infisical</div>
         </div>
       </div>
       <div class="svc-row cols-1" style="grid-template-columns:1fr;">
         <div class="svc-box security">
           <div class="svc-name">Discord Alert Routing: Ops Plan v3.1</div>
-          <div class="svc-detail">28 channels, 7 categories · Wazuh via n8n to #alert-triage · Grafana and Uptime Kuma post direct, so alerts survive an n8n outage</div>
+          <div class="svc-detail">28 channels, 7 categories · Wazuh routes through n8n · Grafana and Uptime Kuma post direct, so alerts survive an n8n outage</div>
         </div>
       </div>
     </div>
@@ -1252,7 +1230,7 @@
       <div class="svc-row cols-2">
         <div class="svc-box automation">
           <div class="svc-name">n8n Workflows: 40+</div>
-          <div class="svc-detail">192.168.20.70<br>Detect/Enrich/Decide/Act/Report<br>Once-daily scheduling standard</div>
+          <div class="svc-detail">Phoenix-Nest<br>Detect/Enrich/Decide/Act/Report<br>Once-daily scheduling standard</div>
         </div>
         <div class="svc-box automation">
           <div class="svc-name">Job Radar Pipeline</div>
@@ -1275,14 +1253,14 @@
       <div class="panel-title">Discord Bots: Alliance Fleet Server</div>
       <div class="svc-row cols-1" style="grid-template-columns:1fr;">
         <div class="svc-box bots">
-          <div class="svc-name">Jocasta: Hermes Agent</div>
-          <div class="svc-detail">Coruscant VM205 · Node-D · local Ollama via circuit breaker<br>Discord, Home Assistant and webhook interfaces<br>Codex pipeline: BookStack to Gitea to 129 skills<br>BD-1 retired (archived)</div>
+          <div class="svc-name">L3-37 and AP-5</div>
+          <div class="svc-detail">L3-37 (Hermes): coordinator on its own VM · AP-5 (ZeroClaw): alert questions, on Fulcrum<br>Both run on local models and read Wazuh through the holonet MCP gateway<br>No write actions until approval lives outside the model<br>BD-1 archived · Jocasta being retired</div>
         </div>
       </div>
       <div class="svc-row cols-2">
         <div class="svc-box bots">
           <div class="svc-name">K-2SO: Read-Only Observer</div>
-          <div class="svc-detail">Stinger Mantis VM203 · Node.js, PM2<br>claude-haiku-4-5 via Anthropic API<br>Read-only monitoring</div>
+          <div class="svc-detail">Fulcrum VM204 · Node.js, PM2<br>discord.js slash commands<br>Read-only monitoring</div>
         </div>
         <div class="svc-box bots">
           <div class="svc-name">Admiral Ackbar: Alert Persona</div>
@@ -1299,7 +1277,7 @@
       <div class="svc-row cols-2">
         <div class="svc-box media">
           <div class="svc-name">Sunshine</div>
-          <div class="svc-detail">Canto-Bight VM 400 · 192.168.20.86<br>Moonlight game streaming<br>Windows 11 · domain-joined</div>
+          <div class="svc-detail">Canto-Bight VM 400<br>Moonlight game streaming<br>Windows 11 · domain-joined</div>
         </div>
         <div class="svc-box media">
           <div class="svc-name">ES-DE + Emulators</div>
@@ -1309,7 +1287,7 @@
       <div class="svc-row cols-1" style="grid-template-columns:1fr;">
         <div class="svc-box media">
           <div class="svc-name">Storage: Home One /srv/arcade (SMB)</div>
-          <div class="svc-detail">roms · saves · bios · media<br>Moonlight ports: TCP 47984/47989/48010, UDP 47998-48000/48002</div>
+          <div class="svc-detail">roms · saves · bios · media<br>SMB mounts from Home One</div>
         </div>
       </div>
     </div>
@@ -1319,13 +1297,13 @@
       <div class="svc-row cols-1" style="grid-template-columns:1fr;">
         <div class="svc-box automation">
           <div class="svc-name">Home Assistant</div>
-          <div class="svc-detail">IoT VLAN (192.168.30.x)<br>Smart home automation<br>Isolated from services VLAN</div>
+          <div class="svc-detail">IoT VLAN<br>Smart home automation<br>Isolated from services VLAN</div>
         </div>
       </div>
       <div class="svc-row cols-1" style="grid-template-columns:1fr;">
         <div class="svc-box network">
           <div class="svc-name">IoT Device Isolation</div>
-          <div class="svc-detail">Tapo switches · LG TV<br>VLAN 30 · 192.168.30.0/24<br>No internet except Home Assistant</div>
+          <div class="svc-detail">Tapo switches · LG TV<br>VLAN 30<br>No internet by default</div>
         </div>
       </div>
     </div>
@@ -1359,7 +1337,7 @@
       </div>
       <div class="svc-box obs">
         <div class="svc-name">Roadmap</div>
-        <div class="svc-detail">Azure offsite backup verification<br>Authentik SSO expansion<br>Grafana hub-and-spoke rebuild<br>DFIR VLAN · Ghost Squadron workloads</div>
+        <div class="svc-detail">Host firewall phase<br>Proven DNS failover<br>Grafana hub-and-spoke rebuild<br>More read-only MCP backends</div>
       </div>
     </div>
   </div>
@@ -1371,38 +1349,42 @@
     <div class="vlan-box mgmt">
       <div class="vlan-num">VLAN 1</div>
       <div class="vlan-name">Management</div>
-      <div class="vlan-cidr">192.168.1.0/24</div>
-      <div class="vlan-desc">Proxmox nodes<br>UniFi UDM<br>AdGuard · .1.4<br>Hypervisors · .10-.13<br>NPM · .101</div>
+      <div class="vlan-desc">Proxmox nodes<br>UniFi UDM<br>AdGuard DNS<br>Nginx Proxy Manager<br>Domain controller</div>
     </div>
     <div class="vlan-box svc">
       <div class="vlan-num">VLAN 20</div>
       <div class="vlan-name">Services</div>
-      <div class="vlan-cidr">192.168.20.0/24</div>
-      <div class="vlan-desc">VMs · LXCs<br>Home One · .10<br>Tantive-III · .20<br>Wazuh · .30<br>Canto-Bight · .86</div>
+      <div class="vlan-desc">VMs · LXCs<br>Identity<br>AI inference<br>SIEM<br>Docs and automation</div>
     </div>
     <div class="vlan-box iot">
       <div class="vlan-num">VLAN 30</div>
       <div class="vlan-name">IoT</div>
-      <div class="vlan-cidr">192.168.30.0/24</div>
       <div class="vlan-desc">IoT devices<br>Isolated segment<br>No LAN access</div>
     </div>
     <div class="vlan-box dmz">
       <div class="vlan-num">VLAN 40</div>
       <div class="vlan-name">DMZ</div>
-      <div class="vlan-cidr">192.168.40.0/24</div>
-      <div class="vlan-desc">Reserved for ingress<br>cloudflared planned<br>No DHCP</div>
+      <div class="vlan-desc">cloudflared only<br>One path, to the proxy<br>No Docker socket</div>
     </div>
     <div class="vlan-box botnet">
       <div class="vlan-num">VLAN 50</div>
       <div class="vlan-name">Bot-Net / Sec</div>
-      <div class="vlan-cidr">192.168.50.0/28</div>
-      <div class="vlan-desc">Bot-Net segment<br>Fulcrum · .10<br>Console only<br>Isolated</div>
+      <div class="vlan-desc">AI agents<br>L3-37 · Fulcrum<br>Named allowlist only</div>
     </div>
     <div class="vlan-box endor">
       <div class="vlan-num">VLAN 60</div>
       <div class="vlan-name">Endor</div>
-      <div class="vlan-cidr">192.168.60.0/24</div>
-      <div class="vlan-desc">Ghost Squadron<br>K3s · .11-.13<br>Default-deny to fleet<br>DNS to AdGuard only</div>
+      <div class="vlan-desc">Ghost Squadron<br>K3s cluster<br>Default-deny to fleet<br>Secondary DNS</div>
+    </div>
+    <div class="vlan-box svc">
+      <div class="vlan-num">VLAN 70</div>
+      <div class="vlan-name">Guest</div>
+      <div class="vlan-desc">Wireless guests<br>Internet only<br>Rate limited</div>
+    </div>
+    <div class="vlan-box botnet">
+      <div class="vlan-num">VLAN 80</div>
+      <div class="vlan-name">DFIR</div>
+      <div class="vlan-desc">Raddus · Scimitar<br>Kept off every<br>other network</div>
     </div>
   </div>
 
@@ -1427,7 +1409,7 @@
   <!-- FOOTER -->
   <div class="footer">
     <div class="footer-left">
-      Last updated: 2026-10-20<br>
+      Last updated: 2026-12-28 · addresses omitted on purpose<br>
       Source: tima.dev · tima.dev/blog<br>
       Repo: Alliance-Homelab-Infrastructure
     </div>

@@ -108,6 +108,8 @@ volumes:
 
 **Lesson:** Always verify volume configuration before restarting containers. Named volumes persist data independently of the compose file.
 
+**Correction, December 2026:** this diagnosis was wrong. The container ran as `root`, so n8n wrote to `/root/.n8n` and neither mount ever held any data. The same fault deleted all 38 workflows in May. See [the full writeup](https://github.com/timanlemvo/technical-writeups/tree/main/n8n-volume-mounted-to-wrong-path).
+
 ---
 
 ## 8. Mixed YAML Syntax in Docker Compose

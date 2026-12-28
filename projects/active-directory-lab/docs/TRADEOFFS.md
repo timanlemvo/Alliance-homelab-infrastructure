@@ -37,7 +37,7 @@ The migration to Node-B was straightforward but added time. Better node selectio
 
 ### Management VLAN vs. Services VLAN Placement
 
-`ALLIANCE-DC01` sits on VLAN 1 (Management, 192.168.1.0/24). Canto-Bight sits on VLAN 20 (Services, 192.168.20.0/24). Cross-VLAN domain join works because UniFi firewall rules permit the necessary ports (Kerberos 88, LDAP 389, DNS 53, RPC) between the two VLANs.
+`ALLIANCE-DC01` sits on VLAN 1 (Management, MANAGEMENT_SUBNET). Canto-Bight sits on VLAN 20 (Services, SERVICES_SUBNET). Cross-VLAN domain join works because UniFi firewall rules permit the necessary ports (Kerberos 88, LDAP 389, DNS 53, RPC) between the two VLANs.
 
 A stricter segmentation approach would put the DC on a dedicated identity VLAN. For this lab, Management VLAN placement is fine and keeps the DC accessible from all management infrastructure without additional firewall complexity. In a production environment with tighter segmentation requirements, a dedicated identity VLAN with explicit allow rules would be the right call.
 

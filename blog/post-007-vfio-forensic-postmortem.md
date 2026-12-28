@@ -27,8 +27,8 @@ Hypervisor: Proxmox VE
 The broader observability stack across the cluster:
 
 - **Telegraf agents** on every host, collecting system metrics every 10 seconds
-- **InfluxDB 2.x** on Node-B (`192.168.20.41`), org: `TheAlliance`, bucket: `telegraf`
-- **Grafana** on Node-B (`192.168.20.40`), dashboards pulling from InfluxDB
+- **InfluxDB 2.x** on Node-B (`INFLUXDB_IP`), org: `TheAlliance`, bucket: `telegraf`
+- **Grafana** on Node-B (`GRAFANA_IP`), dashboards pulling from InfluxDB
 
 When Node-A locked up, this stack kept running on the other nodes. InfluxDB kept receiving data from everything *except* FCM2250 - and that gap in the time-series data was the first clue.
 
@@ -196,7 +196,7 @@ Node-A has been stable since applying the kernel parameters. No further lockups 
 
 ## Lessons Learned
 
-1. **External telemetry is not optional.** If InfluxDB hadn't been running on a separate node, this crash would have been completely undiagnosable. The TIG stack ([Post 017](/post017/)) exists for exactly this scenario.
+1. **External telemetry is not optional.** If InfluxDB hadn't been running on a separate node, this crash would have been completely undiagnosable. The TIG stack ([Post 017](https://tima.dev/blog/tig-stack-homelab-observability/)) exists for exactly this scenario.
 
 2. **log2ram is a liability on critical nodes.** The performance benefit of buffering logs in RAM is negligible on NVMe. The forensic cost of losing 9 days of logs during a hard lockup is enormous.
 
@@ -222,4 +222,4 @@ Node-A has been stable since applying the kernel parameters. No further lockups 
 
 ---
 
-*Related: [Post 017 - TIG Stack Observability](/post017/) (the telemetry that saved this investigation) | [Post 018 - GPU Passthrough Setup](/post018/) (VFIO configuration and kernel parameters)*
+*Related: [Post 017 - TIG Stack Observability](https://tima.dev/blog/tig-stack-homelab-observability/) (the telemetry that saved this investigation) | [Post 018 - GPU Passthrough Setup](https://tima.dev/blog/gpu-passthrough-proxmox-vfio-rtx4000/) (VFIO configuration and kernel parameters)*

@@ -2,7 +2,7 @@
 
 ## What Was Broken Before Wazuh
 
-Before this deployment, security monitoring across the Alliance Fleet was reactive, checking logs manually after something felt off. The 3-node Proxmox cluster ran 25+ services across multiple VMs and LXC containers, but there was zero visibility into security events. No SIEM, no centralized log aggregation, no file integrity monitoring, no threat detection. Individual hosts logged locally, and some like Node-A running log2ram, stored journals entirely in RAM, meaning logs were destroyed on any unexpected reboot or failure.
+Before this deployment, security monitoring across the Alliance Fleet was reactive, checking logs manually after something felt off. The cluster, three nodes at the time, ran 25+ services across multiple VMs and LXC containers, but there was zero visibility into security events. No SIEM, no centralized log aggregation, no file integrity monitoring, no threat detection. Individual hosts logged locally, and some like Node-A running log2ram, stored journals entirely in RAM, meaning logs were destroyed on any unexpected reboot or failure.
 
 The only operational telemetry came from the Telegraf → InfluxDB → Grafana pipeline, which tracked system performance metrics, not security events.
 

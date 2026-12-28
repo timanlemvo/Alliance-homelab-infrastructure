@@ -245,8 +245,8 @@ async function handleApps(message, args) {
   for (const app of display) {
     const date = new Date(app.applied_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     const emoji = APP_STATUS_EMOJI[app.status] || '❓';
-    reply += `${emoji} **#${app.id}** ${app.company} — ${app.role} (${date})`;
-    if (app.notes) reply += ` — _${app.notes}_`;
+    reply += `${emoji} **#${app.id}** ${app.company}: ${app.role} (${date})`;
+    if (app.notes) reply += ` (_${app.notes}_)`;
     reply += '\n';
   }
 
@@ -300,7 +300,7 @@ async function handleAppStatus(message, args) {
   const emoji = APP_STATUS_EMOJI[newStatus];
   await message.reply(
     `${emoji} **Application #${id} Updated**\n` +
-    `**${app.company}** — ${app.role}\n` +
+    `**${app.company}**: ${app.role}\n` +
     `${APP_STATUS_EMOJI[oldStatus]} ${oldStatus} → ${emoji} ${newStatus}`
   );
 }
@@ -449,9 +449,9 @@ Add this section to the knowledge export in the `bd1-knowledge` GitHub repo (KNO
 BD-1 tracks job applications in SQLite with full pipeline visibility.
 
 ### Commands
-- `!bd1 applied "Company" "Role" [url] ["notes"]` — Log a new application
-- `!bd1 apps [status]` — List all applications or filter by status
-- `!bd1 appstatus <id> <status>` — Update an application's pipeline status
+- `!bd1 applied "Company" "Role" [url] ["notes"]`: Log a new application
+- `!bd1 apps [status]`: List all applications or filter by status
+- `!bd1 appstatus <id> <status>`: Update an application's pipeline status
 
 ### Statuses
 applied → screening → interview → offer (or rejected/withdrawn/ghosted at any stage)
@@ -488,9 +488,9 @@ git push
 
 When you're ready to build the full pipeline, the architecture from the Discord runbook applies:
 
-1. **n8n Workflow: "Application Tracker"** — Webhook trigger receives new applications, logs to PostgreSQL, posts Discord embed to #job-search
-2. **n8n Workflow: "Follow-Up Reminders"** — Daily scheduled query for stale "applied" entries, posts nudges to #job-search
-3. **BD-1 migration** — Once PostgreSQL is live, BD-1's SQLite `job_applications` table becomes a local cache; n8n becomes the source of truth
-4. **Color coding** — Green (new), Yellow (follow-up due), Purple (interview), Red (rejected)
+1. **n8n Workflow: "Application Tracker"**: Webhook trigger receives new applications, logs to PostgreSQL, posts Discord embed to #job-search
+2. **n8n Workflow: "Follow-Up Reminders"**: Daily scheduled query for stale "applied" entries, posts nudges to #job-search
+3. **BD-1 migration**: Once PostgreSQL is live, BD-1's SQLite `job_applications` table becomes a local cache; n8n becomes the source of truth
+4. **Color coding**: Green (new), Yellow (follow-up due), Purple (interview), Red (rejected)
 
 The SQLite implementation you're shipping now is fully compatible with this migration path. The table schema matches the n8n design, so moving data over is a straight SQL export/import.

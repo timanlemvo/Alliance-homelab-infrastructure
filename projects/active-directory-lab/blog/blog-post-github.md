@@ -20,7 +20,7 @@ I had a Windows Server 2022 evaluation ISO, an existing Azure tenant already pro
 
 Created the VM in Proxmox: 4 vCPU, 4GB RAM, 60GB disk. First hiccup came immediately. Set the NIC to VirtIO, booted Windows Server, and the network adapter didn't exist. Windows Server has no in-box VirtIO drivers. Changed the NIC model to Intel E1000 in Proxmox, rebooted, adapter appeared. Noted for next time.
 
-Configured the basics via SConfig: hostname `ALLIANCE-DC01`, static IP `192.168.1.50`, subnet `255.255.255.0`, gateway `192.168.1.1`, DNS self-pointed to `127.0.0.1`. Then dropped to PowerShell for the AD DS install:
+Configured the basics via SConfig: hostname `ALLIANCE-DC01`, static IP `DC_IP`, subnet `255.255.255.0`, gateway `GATEWAY_IP`, DNS self-pointed to `127.0.0.1`. Then dropped to PowerShell for the AD DS install:
 
 ```powershell
 Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
@@ -119,14 +119,14 @@ First, cleaned the old Ubuntu disks from vg-fast in Proxmox and rebuilt the VM w
 
 One thing that catches people here: Windows 11 won't see the VirtIO disk or NIC during install without drivers. The installer just shows an empty disk list with a "Hardware not showing up? Load driver" link. The fix is to mount the VirtIO drivers ISO as a second CD drive before booting the installer, then load the Red Hat VirtIO SCSI pass-through driver from `D:\vioscs\w11\amd64` when prompted. Installation goes clean from there.
 
-With Windows 11 Pro installed and on the network, the domain join required one extra step: DNS. Canto-Bight was pointing to AdGuard Home at `192.168.1.4` by default, which doesn't know about `alliance.lab`. Fixed by pointing DNS at the DC directly:
+With Windows 11 Pro installed and on the network, the domain join required one extra step: DNS. Canto-Bight was pointing to AdGuard Home at `ADGUARD_IP` by default, which doesn't know about `alliance.lab`. Fixed by pointing DNS at the DC directly:
 
 ```powershell
-netsh interface ip set dns "Ethernet" static 192.168.1.50
+netsh interface ip set dns "Ethernet" static DC_IP
 nslookup alliance.lab
 ```
 
-`nslookup alliance.lab` resolving to `192.168.1.50` confirmed DNS was working. Then domain join:
+`nslookup alliance.lab` resolving to `DC_IP` confirmed DNS was working. Then domain join:
 
 ```powershell
 Add-Computer -DomainName "alliance.lab" -Credential alliance\Administrator -Restart

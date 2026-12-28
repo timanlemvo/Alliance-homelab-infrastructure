@@ -6,12 +6,12 @@
 | Component | Details |
 |---|---|
 | Domain Controller | ALLIANCE-DC01, Windows Server 2022 (Desktop Experience) |
-| DC IP | 192.168.1.50, VLAN 1 (Management) |
+| DC network | VLAN 1 (Management) |
 | Forest | alliance.lab |
 | Node (current) | Node-D GR-75 Transport (OptiPlex 7040 Micro), migrated from Node-B in October 2026 |
 | Test Workstation | Canto-Bight, Windows 11 Pro, VM 400 |
-| Workstation IP | 192.168.20.86, VLAN 20 (Services) |
-| Azure Tenant | alliance-fleet-rg, West US 2 |
+| Workstation network | VLAN 20 (Services) |
+| Azure Tenant | Existing personal lab tenant |
 | Sync Tool | Microsoft Entra Connect |
 
 ---
@@ -22,7 +22,7 @@ Created the VM on Millennium Falcon (Node-A) via Proxmox: 4 vCPU, 4GB RAM, 60GB 
 
 Booted the Windows Server 2022 evaluation ISO and selected **Standard (Desktop Experience)**. This selection became critical later.
 
-Configured via SConfig post-install: computer name set to `ALLIANCE-DC01`, static IP `192.168.1.50`, subnet `255.255.255.0`, gateway `192.168.1.1`, DNS self-pointed to `127.0.0.1` (standard for a DC that will become its own DNS server).
+Configured via SConfig post-install: computer name set to `ALLIANCE-DC01`, static IP `DC_IP`, subnet `255.255.255.0`, gateway `GATEWAY_IP`, DNS self-pointed to `127.0.0.1` (standard for a DC that will become its own DNS server).
 
 Dropped to PowerShell and installed the AD DS role:
 
@@ -55,7 +55,7 @@ All via PowerShell:
 ```powershell
 New-ADOrganizationalUnit -Name "Departments" -Path "DC=alliance,DC=lab"
 New-ADOrganizationalUnit -Name "IT" -Path "OU=Departments,DC=alliance,DC=lab"
-New-ADUser -Name "John Doe" -SamAccountName "john.doe" -UserPrincipalName "john.doe@alliance.lab" -Path "OU=IT,OU=Departments,DC=alliance,DC=lab" -AccountPassword (ConvertTo-SecureString "Password123!" -AsPlainText -Force) -Enabled $true
+New-ADUser -Name "John Doe" -SamAccountName "john.doe" -UserPrincipalName "john.doe@alliance.lab" -Path "OU=IT,OU=Departments,DC=alliance,DC=lab" -AccountPassword (ConvertTo-SecureString "<initial-password>" -AsPlainText -Force) -Enabled $true
 ```
 
 ---
@@ -77,7 +77,7 @@ VM spec:
 | RAM | 16GB |
 | Disk | 150GB, fast-lvm |
 | NIC | VirtIO, vmbr0, VLAN tag 20 |
-| IP | 192.168.20.86 |
+| IP | WORKSTATION_VM_IP |
 
 Windows 11 Pro does not include VirtIO drivers in-box. Without them the installer cannot see the VirtIO disk or NIC. Fix: mount the VirtIO drivers ISO (Fedora stable release) as a second CD drive before first boot and load drivers from it when prompted during install. Installation completed clean.
 
@@ -89,7 +89,7 @@ Add-Computer -DomainName "alliance.lab" -Credential alliance\Administrator -Rest
 
 Verified in ADUC on DC-01: `CANTO-BIGHT` present in the Computers container under `alliance.lab`.
 
-RDP enabled via Settings > System > Remote Desktop. Accessible at `192.168.20.86` or `Canto-Bight.alliance.lab` from any machine using DC-01 as DNS.
+RDP enabled via Settings > System > Remote Desktop. Accessible at `WORKSTATION_VM_IP` or `Canto-Bight.alliance.lab` from any machine using DC-01 as DNS.
 
 Snapshot `post-domain-join-clean` taken immediately: captured live RAM state (4.98GB), VirtIO disk, EFI disk, and TPM state. Clean restore point before any further configuration.
 
@@ -144,7 +144,7 @@ Lesson documented: always verify the Desktop Experience selection during Windows
 
 ### Phase 6: Entra Connect and Hybrid Identity
 
-With Desktop Experience installed, Entra Connect setup completed against the existing `alliance-fleet-rg` Azure tenant.
+With Desktop Experience installed, Entra Connect setup completed against the existing Azure lab tenant.
 
 Prerequisites confirmed before install:
 

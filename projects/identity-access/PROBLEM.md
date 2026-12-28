@@ -2,7 +2,7 @@
 
 ## The Credential Sprawl Problem
 
-Before Authentik, every service in the Alliance Fleet had its own login. Proxmox, Grafana, Portainer, n8n, Vaultwarden, OpenWebUI, Wazuh, HomeAssistant 15+ services, each with a unique username and password. Twelve or more credentials for a single operator. The same problems I'd seen managing Active Directory for 200+ users at CAA were reproducing at homelab scale: password reuse, inconsistent MFA enforcement, and zero visibility into which services were actually being accessed.
+Before Authentik, every service in the Alliance Fleet had its own login. Proxmox, Grafana, Portainer, n8n, Vaultwarden, OpenWebUI, Wazuh, Home Assistant: a long list, each with a unique username and password. Twelve or more credentials for a single operator. The same problems I'd seen managing Active Directory for 200+ users at CAA were reproducing at homelab scale: password reuse, inconsistent MFA enforcement, and zero visibility into which services were actually being accessed.
 
 ## What Was Missing
 

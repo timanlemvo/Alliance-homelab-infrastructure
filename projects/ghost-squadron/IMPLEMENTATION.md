@@ -1,40 +1,25 @@
 # Implementation: Ghost Squadron
 
-Built 16 to 18 October 2026. State as of 19 October 2026.
+Build log from 16 to 18 October 2026. See the [README](README.md) for the current state. Addresses are placeholders.
 
 ## 1. Hardware and OS
 
 - 3x Raspberry Pi 4B, 2GB RAM (1.8Gi usable), 128GB SanDisk High Endurance microSD each
-- Ubuntu Server 26.04.1 LTS, kernel 7.0.0-1020-raspi, flashed with Raspberry Pi Imager
+- Ubuntu Server 26.04 LTS, flashed with Raspberry Pi Imager
 - Full `apt` upgrade and reboot on all three before touching K3s
 - K3s prerequisites checked: memory cgroup enabled and `vxlan` module loads, so no `cmdline.txt` edit was needed
 - Swap left off on purpose
-- Tailscale on all three for remote access, key expiry disabled
+- Tailscale on all three for remote access
 
 ## 2. Network
 
-**VLAN 60 "Endor"** was created on the UDM as 192.168.60.0/24 with DNS pointing at AdGuard (192.168.1.4) and 1.1.1.1 as fallback. The US-8-150W ports have no spare capacity, so two of the Pis sit behind a NetGear GS108Tv3 managed switch, uplinked to the US-8 on a trunk port.
+**VLAN 60 "Endor"** was created on the UDM as ENDOR_SUBNET with DNS pointing at AdGuard (ADGUARD_IP) and 1.1.1.1 as fallback. During the build, two of the Pis sat behind a small managed switch on a trunk port. They have since moved to direct ports on the main switch.
 
-GS108Tv3 port plan (saved to the switch configuration):
-
-| Port | Device | VLAN 60 | PVID |
-|------|--------|---------|------|
-| g1, g2 | Pi | untagged | 60 |
-| g3 | reserved for a Pi | untagged when used | 1 until moved |
-| g4 | Hue bridge | none (VLAN 30 untagged) | 30 |
-| g5 to g7 | other devices | none | 1 |
-| g8 | uplink to UniFi | tagged | 1 |
-
-The switch was also moved off its factory address to a static management IP, and VLANs 20, 30, 40, 50, and 60 were created on it.
-
-**Static addressing** is set per node in a netplan file (`60-ghost-squadron.yaml`) with a static address, a default route via 192.168.60.1, and DNS pointing at AdGuard with 1.1.1.1 as fallback. cloud-init's network configuration is disabled so netplan is not regenerated. Fixed-IP entries for .11, .12, and .13 also exist in UniFi.
+**Static addressing** is set per node in a netplan file (`60-ghost-squadron.yaml`) with a static address, a default route via ENDOR_GATEWAY_IP, and DNS pointing at AdGuard with 1.1.1.1 as fallback. cloud-init's network configuration is disabled so netplan is not regenerated. Fixed-IP entries for .11, .12, and .13 also exist in UniFi.
 
 ## 3. Firewall (UDM LAN In)
 
-| Rule | Action | Scope |
-|------|--------|-------|
-| Endor to AdGuard DNS | Accept | TCP/UDP 53 to 192.168.1.4 |
-| Endor Block Internal | Drop | Destination list `Fleet-Internal` (the six internal fleet networks) |
+The segment is default-deny toward the internal networks, with DNS as the first exception. Each integration added since has its own narrow rule.
 
 Existing rules already cover management access from my workstation and return traffic (established/related). Tested from all three Pis: DNS resolves, the internet works, and the Proxmox web UI on the management network is blocked.
 
@@ -42,7 +27,7 @@ Existing rules already cover management access from my workstation and return tr
 
 | Setting | Value |
 |---------|-------|
-| Version | v1.36.5+k3s1 |
+| Version | v1.36 (at build time) |
 | Topology | 3 servers, embedded etcd, no dedicated agents |
 | First node | Phantom, installed with `--cluster-init` |
 | Disabled components | Traefik, servicelb, metrics-server |
@@ -63,12 +48,9 @@ Result: `kubectl get nodes` shows three Ready nodes with control-plane and etcd 
 | K3s join failed with `invalid node-ip` | The shell variable holding the address was empty | Typed the address in directly |
 | kubectl "certificate not yet valid" on one node | Pi booted with a stale July clock (no battery-backed RTC) | Set the date by hand and let chrony step it. Did not touch the K3s certificates |
 
-## 6. Not Yet Done
+## 6. After the Build
 
-- Rotate the K3s join token (it appeared in plaintext in chat twice) and store the new one in Infisical
-- Reboot test, one Pi at a time, checking `date` first and confirming the other nodes stay Ready (etcd needs two of three)
-- Time-sync ordering drop-in for the `k3s` service if the reboot test shows a stale clock
-- SSH key-only login on all three nodes
-- kubectl access from my workstation
-- etcd snapshots, with copies stored off the SD cards
-- Workloads and fleet integration: see the [README](README.md) status table
+- MetalLB hands out a small address pool, so AdGuard, Uptime Kuma, and Grafana each get a stable address.
+- The secondary AdGuard first hit its memory limit when a large blocklist was added. Raising the limit fixed it, which matters on a 2GB node.
+- CoreDNS in the cluster forwards the public domain to a public resolver. Without that, half the external checks got an internal answer.
+- Wazuh agents went on one node at a time, with a wait in between, because the nodes also run etcd.

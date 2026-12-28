@@ -29,6 +29,6 @@ This lab covers that full stack under real time pressure, including a mid-sprint
 
 - Single DC (no redundancy): accepted lab limitation, documented as a known gap
 - Windows Server 2022 Evaluation ISO: 180-day limit, sufficient for the use case
-- Existing Azure tenant (`alliance-fleet-rg`, West US 2): already provisioned for homelab backups, repurposed as the Entra Connect sync target
+- Existing Azure lab tenant: already provisioned for homelab backups, repurposed as the Entra Connect sync target
 - Node placement: initially Millennium Falcon (Node-A), migrated to CR90 Corvette (Node-B) post-sprint for ECC RAM and ZFS data integrity on NTDS.dit and SYSVOL
 - Two-day sprint: all work from initial VM creation through Entra Connect sync and GPO validation completed across two consecutive days

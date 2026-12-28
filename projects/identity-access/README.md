@@ -1,49 +1,46 @@
-# Identity & Access: Authentik SSO Zero-Trust Identity Platform
+# Identity & Access: Authentik SSO
 
-Centralized authentication with enforced MFA in the Alliance Fleet: 7 applications registered today (Beszel, BookStack, Gitea, Grafana, NetBox, Outline, Portainer), with an expansion sprint covering the privileged consoles under way.
+Single sign-on for 11 applications in the Alliance Fleet, counted from the provider list and not from memory.
 
 ## Overview
 
-Authentik runs on Home One (VM 200) on Node-C as a Docker Compose stack with PostgreSQL and Redis co-located to prevent split-brain identity failures. It serves as the single identity provider for the fleet, replacing 12+ scattered service-local logins with one SSO credential. MFA is enforced at the Authentik flow level, not per-app, so every integrated service inherits TOTP/WebAuthn challenges automatically. Services that don't natively support OIDC/SAML sit behind NPM with Authentik's forward auth outpost.
+Authentik runs on Home One, on Node-B, as a Docker Compose stack with its PostgreSQL database next to it. The original build also used Redis, which later Authentik releases dropped.
 
-| Component | Location | Purpose |
-|-----------|----------|---------|
-| authentik-server | Home One · 192.168.20.10:9000 | Web UI, API, OIDC/SAML provider endpoints |
-| authentik-worker | Home One · 192.168.20.10 | Background tasks, outpost management |
-| PostgreSQL 15 | Home One · co-located | User directory, flow config, audit logs |
-| Redis | Home One · co-located | Session storage, caching |
-| Portainer | Home One · 192.168.20.10:9443 | Container management UI |
+## Integrated applications
 
-## Key Constraints
+| Protocol | Applications |
+|----------|--------------|
+| OIDC | Beszel, BookStack, Gitea, Grafana, Komodo, NetBox, Outline, Portainer, Proxmox, Semaphore |
+| SAML | Fleet DM |
 
-- **Single Authentik instance**: No High-Availablity, if Home One goes down, auth for all services fails
-- **OIDC preferred over LDAP**: Every service in the stack supports OAuth2/OIDC natively; LDAP adds maintenance without benefit at this scale
-- **Grafana `root_url` gotcha**: OAuth redirect defaults to `localhost` unless `[server]` section is explicitly configured, misdiagnosed as a provider misconfiguration
-- **Forward auth for non-SSO services**: NPM outpost catches unauthenticated requests before they reach the application
+AzuraCast stays on local logins because it has no native SSO, and a proxy in front of it would break the public stream.
+
+## How it is configured
+
+- **One strict redirect URI per provider,** on the application's own hostname. Proxmox is the exception, because one realm covers four nodes.
+- **Only two grant types:** authorization code and refresh token.
+- **TOTP on the administrator accounts,** with recovery codes stored in the password manager.
+- **Local fallback logins kept** on the systems that have them, each tested in a fresh browser session and dated.
+
+## Findings
+
+- An OIDC login does not always link to an existing local user. Semaphore rejected a duplicate email, and Komodo created a second account.
+- Fleet DM could not fetch SAML metadata from the provider URL, because the address redirected to a login page. Pasting the XML worked.
+- Containers that call the provider need working internal DNS. A public fallback resolver breaks the token exchange quietly.
+- An earlier version of these docs claimed more than 15 services and full MFA coverage. An audit found seven registered applications. The figures here come from that audit and the work since.
 
 ## Documentation
 
-Read in order:
+1. **[PROBLEM](PROBLEM.md)**: the credential sprawl this replaced.
+2. **[TRADEOFFS](TRADEOFFS.md)**: why Authentik, and what it costs.
+3. **[IMPLEMENTATION](IMPLEMENTATION.md)**: the original build log, including the Grafana `root_url` fix.
 
-1. **[PROBLEM](PROBLEM.md)**  The credential sprawl problem: 15+ services with independent logins, ~30% MFA coverage, no audit trail, no offboarding path.
-2. **[TRADEOFFS](TRADEOFFS.md)**  Why Authentik over Keycloak/Authelia/Okta, OIDC over LDAP, what broke (redirect loops, MFA lockouts, session timeouts), and accepted limitations.
-3. **[IMPLEMENTATION](IMPLEMENTATION.md)**  How it was built: Docker Compose deployment, OIDC/SAML provider setup, per-service integration configs, flow-level MFA enforcement, and the Grafana OAuth fix.
+## Azure parallel
 
-## Integrated Services
+Each Authentik provider maps to an app registration plus an enterprise application in Entra ID. The redirect URI and signing certificate problems above appear there in the same form, which makes this useful SC-300 practice.
 
-| Service | Protocol | MFA Enforced |
-|---------|----------|:------------:|
-| Proxmox | OIDC | ✅ |
-| Portainer | OAuth2 | ✅ |
-| Grafana | OIDC | ✅ |
-| n8n | OIDC | ✅ |
-| Vaultwarden | OIDC | ✅ |
-| OpenWebUI | OAuth2 | ✅ |
-| Wazuh Dashboard | SAML | ✅ |
-| HomeAssistant | OIDC | ⚠️ Optional |
-| Non-SSO services | NPM forward auth | ✅ |
+## Incident writeups
 
-## Related Projects
-
-- **[Security Monitoring](../security-monitoring/)**: Wazuh SIEM with Wazuh-to-Discord alert pipeline
-- **[AI Platform](../ai-platform/)**: Tantive-III GPU inference stack with VFIO passthrough
+- [Up to Date and a Year Behind: Authentik's Frozen :latest Tag](https://github.com/timanlemvo/technical-writeups/tree/main/authentik-latest-tag-frozen-upstream)
+- [The Login That Never Left the App: Fleet DM SAML and a Metadata Redirect](https://github.com/timanlemvo/technical-writeups/tree/main/fleet-saml-login-never-reached-idp)
+- [Grafana OAuth SSO Failure: redirect_uri_mismatch from Unconfigured root_url](https://github.com/timanlemvo/technical-writeups/tree/main/grafana-authentik-sso-oauth-misconfiguration)

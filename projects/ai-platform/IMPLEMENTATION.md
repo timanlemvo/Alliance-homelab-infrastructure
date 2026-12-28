@@ -1,10 +1,12 @@
 # Implementation: AI Platform (Tantive-III)
 
+> **Build log from early 2026.** Placement, versions, and the list of integrated services have changed since. See the [README](README.md) for the current state. Addresses are placeholders.
+
 ## Architecture Overview
 
 The AI platform runs on Tantive-III a dedicated VM on Node-A (Millennium Falcon, FCM2250) with an NVIDIA RTX 4000 Ada GPU passed through via VFIO. The entire inference stack is containerized in Docker Compose: Ollama for LLM inference, OpenWebUI for browser-based chat, AnythingLLM for RAG workflows, and ComfyUI for image generation.
 
-Tantive-III sits on the Services VLAN (192.168.20.0/24) and is reverse-proxied through NPM with wildcard SSL. All four services are accessible internally; OpenWebUI is exposed externally at `llm.tima.dev`.
+Tantive-III sits on the Services VLAN (SERVICES_SUBNET) and is reverse-proxied through NPM with wildcard SSL. All four services are internal only.
 
 **Stack diagram:**
 
@@ -44,7 +46,7 @@ The VM is provisioned in Proxmox on Node-A with the following constraints:
 - **RAM: 12GB maximum.** Allocating more than 12GB causes a PCIe initialization stall during boot, where the GPU passthrough negotiation fails when the VM's memory footprint exceeds a threshold that interferes with IOMMU mapping. This limit was found empirically after repeated boot failures.
 - **CPU:** Allocated from Node-A's host cores, type set to `host` for passthrough compatibility.
 - **GPU:** RTX 4000 Ada (20GB VRAM) attached via VFIO PCI passthrough in Proxmox VM hardware config.
-- **Network:** Bridged to Services VLAN (192.168.20.0/24), static IP assignment.
+- **Network:** Bridged to Services VLAN (SERVICES_SUBNET), static IP assignment.
 - **OS:** Ubuntu Server with NVIDIA driver installed inside the guest. Verify GPU visibility with `nvidia-smi` after first boot.
 
 ## Docker Compose Stack
@@ -171,9 +173,9 @@ watch -n 2 nvidia-smi
 
 Once deployed, verify the stack end-to-end:
 
-1. **Ollama API**: `curl http://192.168.20.X:11434/api/tags` should return the model list.
-2. **OpenWebUI**: Browse to `http://192.168.20.X:3000`, create an admin account on first launch, and send a test prompt. Confirm the model selector shows `llama3:8b`.
-3. **External access**: Navigate to `https://llm.tima.dev` (routed through NPM with wildcard SSL). Verify SSL handshake and login.
+1. **Ollama API**: `curl http://OLLAMA_IP:11434/api/tags` should return the model list.
+2. **OpenWebUI**: Browse to `http://OLLAMA_IP:3000`, create an admin account on first launch, and send a test prompt. Confirm the model selector shows `llama3:8b`.
+3. **Through the proxy**: Navigate to `https://llm.example.com` (routed through NPM with wildcard SSL). Verify SSL handshake and login.
 4. **AnythingLLM**: Access at `:3001`, configure Ollama as the LLM provider, and test a basic RAG query.
 5. **ComfyUI**: Manually start per the rules above, access at `:8188`, and run a basic txt2img generation. Monitor `nvidia-smi` throughout.
 

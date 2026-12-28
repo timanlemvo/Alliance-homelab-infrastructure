@@ -24,11 +24,11 @@ Includes a documented rebuild after selecting the wrong Windows Server edition (
 |---|---|
 | Domain Controller | ALLIANCE-DC01, Windows Server 2022 (Desktop Experience) |
 | Forest | alliance.lab |
-| DC IP | 192.168.1.50, VLAN 1 (Management) |
+| DC network | VLAN 1 (Management) |
 | Node (current) | Node-D GR-75 Transport (OptiPlex 7040 Micro), migrated from Node-B in October 2026 |
 | Test Workstation | Canto-Bight, VM 400, Windows 11 Pro |
-| Workstation IP | 192.168.20.86, VLAN 20 (Services) |
-| Azure Tenant | alliance-fleet-rg, West US 2 |
+| Workstation network | VLAN 20 (Services) |
+| Azure Tenant | Existing personal lab tenant |
 | Sync | Microsoft Entra Connect, Password Hash Sync |
 
 ---
@@ -42,7 +42,7 @@ active-directory-lab/
 │   ├── IMPLEMENTATION.md   # Full technical walkthrough, all phases
 │   └── TRADEOFFS.md        # Architecture decisions and documented gaps
 ├── blog/
-│   └── blog-post.md        # Full write-up for holocron-labs.tima.dev
+│   └── blog-post.md        # Full write-up for the blog
 └── README.md
 ```
 
@@ -70,11 +70,11 @@ Hybrid identity (on-prem AD synced to Entra ID) is the dominant enterprise ident
 
 ## Blog Post
 
-Full write-up at [holocron-labs.tima.dev](https://holocron-labs.tima.dev) covering the complete sprint including the Server Core mistake, rebuild decision, and troubleshooting narrative.
+Full write-up at [tima.dev/blog](https://tima.dev/blog/active-directory-hybrid-identity-lab/) covering the complete sprint including the Server Core mistake, rebuild decision, and troubleshooting narrative.
 
 ---
 
 ## Related Projects
 
-- [Zero-Trust Identity Platform](../identity-access/) — Authentik SSO (7 applications registered via OIDC and SAML, expansion in progress)
-- [SIEM Automation Pipeline](../security-monitoring/) — Wazuh deployment with custom detection rules and n8n alert routing
+- [Zero-Trust Identity Platform](../identity-access/): Authentik SSO for 11 applications (OIDC and SAML)
+- [SIEM Automation Pipeline](../security-monitoring/): Wazuh deployment with custom detection rules and n8n alert routing

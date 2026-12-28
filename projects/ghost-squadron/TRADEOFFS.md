@@ -3,7 +3,7 @@
 ## Raspberry Pi 4B (2GB) instead of small x86 hosts
 
 **Gain:** Low cost, low power, tiny footprint, and a physically and architecturally separate fault domain (ARM64 hardware, not another Proxmox guest or node).
-**Cost:** Memory is the hard limit. Idle, a node has roughly 900Mi free after K3s, so every workload needs explicit requests and limits. Grafana plus VictoriaMetrics probably will not fit next to the other workloads on a shared node.
+**Cost:** Memory is the hard limit. Idle, a node has roughly 900Mi free after K3s, so every workload needs explicit requests and limits. Grafana and VictoriaMetrics did fit, but there is little room left.
 **Mitigation:** Start with the smallest, highest-value services (secondary AdGuard, Uptime Kuma, alert relay), baseline memory with `kubectl top nodes`, and only then decide whether the metrics replica gets its own node.
 
 ## Three servers with embedded etcd instead of one server on SQLite
@@ -16,19 +16,19 @@
 
 **Gain:** Less memory used and no default components I did not choose.
 **Cost:** Nothing exposes a service on a LAN address by default, and there is no `kubectl top` until metrics are added back. Exposing AdGuard on port 53 needs another approach.
-**Plan:** MetalLB with a small virtual IP range on VLAN 60 for the DNS service.
+**Answer:** MetalLB with a small address pool. It works on layer 2, so the addresses do not answer ping.
 
 ## Dedicated VLAN with default-deny
 
 **Gain:** If a workload on the cluster is compromised or misbehaves, it cannot reach Proxmox management or the service networks. Only DNS to AdGuard is allowed in, plus internet access.
-**Cost:** Every integration needs an explicit rule: Wazuh agents (1514 and 1515), Beszel (45876), cross-VLAN DNS rewrites, and monitoring checks.
+**Cost:** Every integration needs an explicit rule: Wazuh agents, Beszel, DNS, and monitoring checks.
 **Lesson:** A drop rule with the destination left as Any blocks everything. Check the Destination column after saving.
 
-## NetGear GS108Tv3 as the interim Pi switch
+## A second switch during the build
 
-**Gain:** The US-8-150W had no free ports, and the GS108Tv3 was already on hand.
-**Cost:** No PoE, so the Pis use their own power supplies. The switch also keeps changes only if the configuration is saved, and its management interface is a second place to maintain.
-**Plan:** A used UniFi PoE switch with 802.3af splitters to power the Pis over Ethernet.
+**Gain:** The main switch had no free ports, and a small managed switch was already on hand.
+**Cost:** A second place to configure VLANs, and one of the build's longest detours.
+**Outcome:** The Pis are back on the main switch. One switch is easier to reason about.
 
 ## Static addressing in netplan instead of DHCP reservations alone
 

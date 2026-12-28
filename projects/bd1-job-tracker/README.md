@@ -1,5 +1,7 @@
 # BD-1 Job Tracker
 
+> **Archived.** BD-1 was retired in 2026. This folder is kept as a design record.
+
 **Automated job application pipeline for Discord, powered by SQLite and n8n.**
 
 Part of the [Alliance Fleet](https://tima.dev) homelab ecosystem. BD-1 is a Claude-powered Discord bot running on the Stinger Mantis VM (Node-B, VLAN 20) that serves as a personal operations assistant. This module adds structured job application tracking with pipeline visibility, follow-up automation, and channel-scoped command access.
@@ -69,7 +71,7 @@ Part of the [Alliance Fleet](https://tima.dev) homelab ecosystem. BD-1 is a Clau
 ## Tech Stack
 
 - **Runtime:** Node.js 20 + discord.js + better-sqlite3
-- **Host:** Stinger Mantis VM (192.168.20.80, Node-B, VLAN 20)
+- **Host:** Stinger Mantis VM (Node-B)
 - **Process Manager:** PM2 (runs under `bd1` service user)
 - **Phase 2:** n8n (Phoenix-Nest, Node-B), PostgreSQL, Discord webhooks
 
@@ -77,7 +79,7 @@ Part of the [Alliance Fleet](https://tima.dev) homelab ecosystem. BD-1 is a Clau
 
 - [Alliance Fleet Infrastructure](https://tima.dev) (parent project)
 - [BD-1 Knowledge Base](https://github.com/timanlemvo/bd1-knowledge) (persistent memory system)
-- [Holocron Labs Blog](https://holocron-labs.tima.dev) (technical writeups)
+- [Blog](https://tima.dev/blog) (technical writeups)
 
 ---
 
